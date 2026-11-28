@@ -1,16 +1,13 @@
 import {
   "KoichiKiyokawa/moonbit-sandbox/server/store",
   "KoichiKiyokawa/moonbit-sandbox/shared",
-  "moonbitlang/core/async/fs",
-  "moonbitlang/core/async/http" @http_core,
-  "moonbitlang/core/async",
+  "moonbitlang/async",
+  "moonbitlang/async/fs",
   "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/json",
   "moonbitlang/core/string",
+  "moonbitlang/moonback",
+  "moonbitlang/moonback/middlewares/unstable_static" @static_files,
 }
 
 supported_targets = "native"
-
-options(
-  "allow-experimental-packages": true,
-)

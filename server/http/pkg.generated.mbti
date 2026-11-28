@@ -3,18 +3,15 @@ package "KoichiKiyokawa/moonbit-sandbox/server/http"
 
 import {
   "KoichiKiyokawa/moonbit-sandbox/server/store",
+  "moonbitlang/moonback",
 }
 
 // Values
-pub async fn handle(@moonbitlang/core/async/http.RequestHeader, @moonbitlang/core/async/http.ServerConnection, @store.Store, Assets) -> Unit
+pub fn routes(@store.Store, String) -> @moonback.Module
 
 // Errors
 
 // Types and methods
-pub struct Assets {
-  // private fields
-}
-pub async fn Assets::load(String) -> Self
 
 // Type aliases
 

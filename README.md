@@ -1,6 +1,6 @@
 # MoonBit Sandbox
 
-MoonBit と [Rabbita](https://moonbit-community.github.io/rabbita/) で書いたタスク管理アプリです。タスクの追加と完了・未完了の切り替えを、SQLite に保存します。
+MoonBit で書いたタスク管理アプリです。フロントは [Rabbita](https://moonbit-community.github.io/rabbita/)、サーバーは [MoonBack](https://mooncakes.io/docs/moonbitlang/moonback) を使います。タスクの追加と完了・未完了の切り替えを、SQLite に保存します。
 
 ## 起動
 
@@ -30,7 +30,7 @@ moonx scripts/build.mbtx
 | --- | --- |
 | `frontend/` | Rabbita のコンポーネント、状態遷移、HTTP コマンド |
 | `server/` | 実行時設定、DB と HTTP サーバーの起動 |
-| `server/http/` | ルーティング、リクエストの検証、JSON と静的ファイルの配信 |
+| `server/http/` | MoonBack のルートと静的ファイル配信、API の入力検証 |
 | `server/store/` | SQLite C API との接続、マイグレーション、パラメーター化 SQL |
 | `shared/` | フロントとサーバーで共有する API 型 |
 

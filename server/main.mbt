@@ -1,14 +1,14 @@
 ///|
 async fn main {
   let config = Config::from_env()
-  let assets = @app.Assets::load(config.assets_dir)
   let store = @store.Store::open(config.db_path)
   defer store.close()
-  let server = @http.Server(config.address, reuse_addr=true)
-  defer server.close()
-  println("Listening on http://\{server.local_addr()}")
-  server.run_forever(
-    (request, connection) => @app.handle(request, connection, store, assets),
-    max_connections=128,
+  let app = @moonback.App(
+    @app.routes(store, config.assets_dir),
+    config=@moonback.Config(max_connections=128),
   )
+  defer app.close()
+  let server = @http.Server(config.address, reuse_addr=true)
+  println("Listening on http://\{server.addr}")
+  app.serve(server)
 }

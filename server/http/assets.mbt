@@ -1,15 +1,9 @@
 ///|
-pub struct Assets {
-  priv html : Bytes
-  priv script : Bytes
-  priv styles : Bytes
-}
-
-///|
-pub async fn Assets::load(directory : String) -> Assets {
-  {
-    html: @fs.read_binary("\{directory}/index.html"),
-    script: @fs.read_binary("\{directory}/frontend.js"),
-    styles: @fs.read_binary("\{directory}/styles.css"),
+async fn static_assets(directory : String) -> @moonback.Middleware {
+  let assets = Map([])
+  for name in ["index.html", "frontend.js", "styles.css"] {
+    let contents = @fs.read_file("\{directory}/\{name}")
+    assets["/\{name}"] = contents.binary()
   }
+  @static_files.from_assets(assets, rewrite_trailing_slash_index=true)
 }
