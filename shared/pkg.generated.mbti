@@ -34,7 +34,7 @@ pub(all) struct Status {
   backend : String
 }
 
-#derive(@json.FromJson, @json.ToJson)
+#derive(Eq, @json.FromJson, @json.ToJson)
 pub(all) struct Task {
   id : String
   title : String

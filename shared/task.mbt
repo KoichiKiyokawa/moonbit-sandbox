@@ -1,5 +1,5 @@
 ///|
-#derive(@json.ToJson, @json.FromJson)
+#derive(Eq, @json.ToJson, @json.FromJson)
 pub(all) struct Task {
   id : String
   title : String

@@ -1,14 +1,10 @@
 import {
   "KoichiKiyokawa/moonbit-sandbox/shared",
-  "moonbitlang/core/async/http",
-  "moonbitlang/core/async/js_async",
-  "moonbitlang/core/json",
+  "moonbit-community/rabbita",
+  "moonbit-community/rabbita/html",
+  "moonbit-community/rabbita/http",
 }
 
 supported_targets = "js"
 
 pkgtype(kind: "executable")
-
-options(
-  "allow-experimental-packages": true,
-)

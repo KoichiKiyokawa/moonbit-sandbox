@@ -8,36 +8,7 @@
   <script type="module" src="/frontend.js"></script>
 </head>
 <body>
-  <main>
-    <header>
-      <p class="app-name">MoonBit Sandbox</p>
-      <h1>タスク一覧</h1>
-    </header>
-    <form id="create-task">
-      <label for="title">新しいタスク</label>
-      <div class="form-row">
-        <input id="title" name="title" type="text" required maxlength="400" autocomplete="off" placeholder="例：API の動作を確認する">
-        <button id="add" type="submit" disabled>追加</button>
-      </div>
-    </form>
-    <section aria-labelledby="list-heading">
-      <div class="list-heading">
-        <div>
-          <h2 id="list-heading">最近のタスク</h2>
-          <p class="muted">新しい順に最大100件</p>
-        </div>
-        <button id="reload" class="secondary" type="button" disabled>再読み込み</button>
-      </div>
-      <p id="status" role="status">読み込み中…</p>
-      <p id="empty" class="empty" hidden>タスクはまだありません。</p>
-      <ul id="tasks"></ul>
-    </section>
-    <noscript>タスクを操作するには JavaScript を有効にしてください。</noscript>
-  </main>
-  <template id="task-row">
-    <li>
-      <label><input type="checkbox"><span></span></label>
-    </li>
-  </template>
+  <div id="app"></div>
+  <noscript>タスクを操作するには JavaScript を有効にしてください。</noscript>
 </body>
 </html>
