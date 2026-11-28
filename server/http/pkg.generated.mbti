@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "KoichiKiyokawa/moonbit-sandbox/server/http"
+
+import {
+  "KoichiKiyokawa/moonbit-sandbox/server/store",
+}
+
+// Values
+pub async fn handle(@moonbitlang/core/async/http.RequestHeader, @moonbitlang/core/async/http.ServerConnection, @store.Store, Assets) -> Unit
+
+// Errors
+
+// Types and methods
+pub struct Assets {
+  // private fields
+}
+pub async fn Assets::load(String) -> Self
+
+// Type aliases
+
+// Traits

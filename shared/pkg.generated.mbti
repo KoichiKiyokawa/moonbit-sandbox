@@ -8,13 +8,42 @@ import {
 // Values
 pub let status_path : String
 
+pub let tasks_path : String
+
 // Errors
 
 // Types and methods
 #derive(@json.FromJson, @json.ToJson)
+pub(all) struct ApiError {
+  message : String
+}
+
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct CreateTask {
+  title : String
+}
+
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct SetTaskCompletion {
+  completed : Bool
+}
+
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Status {
   message : String
   backend : String
+}
+
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct Task {
+  id : String
+  title : String
+  completed : Bool
+}
+
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct TaskList {
+  tasks : Array[Task]
 }
 
 // Type aliases

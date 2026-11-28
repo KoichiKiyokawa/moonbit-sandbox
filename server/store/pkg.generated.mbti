@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "KoichiKiyokawa/moonbit-sandbox/server/store"
+
+import {
+  "KoichiKiyokawa/moonbit-sandbox/shared",
+}
+
+// Values
+
+// Errors
+pub suberror StoreError {
+  StoreError(String)
+}
+
+// Types and methods
+type DatabaseHandle
+
+pub struct Store {
+  // private fields
+}
+pub fn Store::close(Self) -> Unit
+pub fn Store::create(Self, String) -> @shared.Task raise StoreError
+pub fn Store::list(Self) -> Array[@shared.Task] raise StoreError
+pub fn Store::open(String) -> Self raise StoreError
+pub fn Store::set_completed(Self, Int64, Bool) -> @shared.Task? raise StoreError
+
+// Type aliases
+
+// Traits

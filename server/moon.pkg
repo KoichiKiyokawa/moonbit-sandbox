@@ -1,11 +1,9 @@
 import {
-  "KoichiKiyokawa/moonbit-sandbox/shared",
-  "moonbitlang/core/async/fs",
+  "KoichiKiyokawa/moonbit-sandbox/server/http" @app,
+  "KoichiKiyokawa/moonbit-sandbox/server/store",
   "moonbitlang/core/async/http",
   "moonbitlang/core/async/socket",
-  "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/env",
-  "moonbitlang/core/json",
 }
 
 supported_targets = "native"
@@ -14,4 +12,5 @@ pkgtype(kind: "executable")
 
 options(
   "allow-experimental-packages": true,
+  link: { "native": { "cc-link-flags": "-lsqlite3" } },
 )

@@ -1,0 +1,32 @@
+----
+import {
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+}
+----
+
+///|
+async fn copy(source : String, destination : String) -> Unit {
+  @fs.write_binary(destination, @fs.read_binary(source))
+}
+
+///|
+fn main {
+  ignore(
+    @process.run("moon", [
+      "build", "--deny-warn", "--target", "js", "--release", "frontend",
+    ]),
+  )
+  ignore(
+    @process.run("moon", [
+      "build", "--deny-warn", "--target", "native", "--release", "server",
+    ]),
+  )
+  @fs.mkdir("dist", allow_existing=true)
+  copy("frontend/index.html", "dist/index.html")
+  copy("frontend/styles.css", "dist/styles.css")
+  copy("_build/js/release/build/frontend/frontend.js", "dist/frontend.js")
+  copy("_build/native/release/build/server/server.exe", "dist/server")
+  @fs.chmod("dist/server", 0o755)
+  println("Built dist/server and web assets")
+}

@@ -1,0 +1,88 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #172825;
+  background: #f3f7f5;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+main {
+  max-width: 42rem;
+  margin: clamp(2.5rem, 9vw, 6rem) auto;
+  padding: 0 1.25rem 3rem;
+}
+
+.app-name {
+  color: #315e54;
+  font: 600 .875rem ui-monospace, monospace;
+  margin: 0 0 .75rem;
+}
+
+h1 { font-size: clamp(2rem, 7vw, 3.25rem); margin: 0 0 1.75rem; }
+h2 { font-size: 1.125rem; margin: 0; }
+
+form, section {
+  background: #fff;
+  border: 1px solid #d4e1db;
+  border-radius: .9rem;
+  padding: clamp(1rem, 4vw, 1.5rem);
+}
+
+form { margin-bottom: 1rem; }
+form > label { display: block; font-weight: 600; margin-bottom: .55rem; }
+.form-row, .list-heading { display: flex; gap: .65rem; align-items: center; }
+.list-heading { justify-content: space-between; flex-wrap: wrap; }
+.muted { color: #4d655e; margin: .25rem 0 0; font-size: .875rem; }
+
+input, button { font: inherit; }
+input[type="text"] {
+  min-width: 0;
+  width: 100%;
+  padding: .65rem .75rem;
+  border: 1px solid #8ca49b;
+  border-radius: .45rem;
+}
+
+button {
+  background: #195548;
+  border: 1px solid transparent;
+  border-radius: .45rem;
+  color: white;
+  white-space: nowrap;
+  padding: .65rem .9rem;
+  cursor: pointer;
+}
+
+button.secondary { background: #e7f1ed; color: #214c42; }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid #26745f; outline-offset: 3px; }
+
+#status { color: #315e54; margin: .8rem 0 .25rem; }
+#status:empty { margin: 0; }
+#status[data-error="true"] { color: #9f252c; }
+.empty { color: #4d655e; }
+ul { list-style: none; padding: 0; margin: 1rem 0 0; }
+ul:empty { margin: 0; }
+li { border-top: 1px solid #e0eae5; }
+
+li label {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  padding: .85rem 0;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  margin: .15rem 0 0;
+  width: 1.2rem;
+  height: 1.2rem;
+  flex-shrink: 0;
+  accent-color: #195548;
+}
+
+input[type="checkbox"]:checked + span { color: #526962; text-decoration: line-through; }

@@ -1,0 +1,17 @@
+import {
+  "KoichiKiyokawa/moonbit-sandbox/shared",
+  "moonbitlang/core/encoding/utf8",
+}
+
+supported_targets = "native"
+
+options(
+  "allow-experimental-packages": true,
+  "native-stub": [ "sqlite.c" ],
+  link: { "native": { "cc-link-flags": "-lsqlite3" } },
+)
+
+import {
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async",
+} for "test"

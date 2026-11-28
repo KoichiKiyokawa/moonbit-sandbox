@@ -1,22 +1,53 @@
 # MoonBit Sandbox
 
-フロントは MoonBit の JavaScript ターゲット、サーバーは MoonBit のネイティブターゲットで動きます。画面のボタンを押すと `GET /api/status` を呼び、MoonBit サーバーから返った JSON を表示します。
+MoonBit で書いたタスク管理アプリです。タスクの追加と完了・未完了の切り替えを、SQLite に保存します。
 
 ## 起動
 
-[MoonBit 公式インストール手順](https://www.moonbitlang.com/download/)で MoonBit 1.0 RC1 以降をインストールし、リポジトリのルートで実行します。
+[MoonBit 公式のインストール手順](https://www.moonbitlang.com/download/)を参照し、MoonBit 1.0 RC1 以降を用意します。ビルドには C コンパイラと SQLite 3.37 以降の開発用ヘッダー・ライブラリも必要です。Ubuntu/Debian では `build-essential` と `libsqlite3-dev`、macOS では Xcode Command Line Tools を使います。
+
+リポジトリのルートでビルドして起動します。
 
 ```sh
-moon build --target js --release frontend
-moon run --target native server
+moonx scripts/build.mbtx
+./dist/server
 ```
 
-[http://127.0.0.1:3000](http://127.0.0.1:3000) を開きます。ポートを変更するには `PORT=3001 moon run --target native server` のように指定します。フロントを編集した場合は再ビルドしてサーバーを起動し直します。
+[http://127.0.0.1:3000](http://127.0.0.1:3000) を開くと、新しい順に最大100件を表示します。
 
-| ディレクトリ | 内容 |
+| 環境変数 | 既定値 | 用途 |
+| --- | --- | --- |
+| `HOST` | `127.0.0.1` | 待ち受けアドレス |
+| `PORT` | `3000` | 待ち受けポート |
+| `DB_PATH` | `tasks.sqlite3` | SQLite ファイル。親ディレクトリには書き込み権限が必要 |
+| `ASSET_DIR` | `dist` | HTML、CSS、ビルド済み JavaScript の配置先 |
+
+初回起動時に SQLite ファイルとスキーマを作成します。サーバーを入れ替えるときは `DB_PATH` を永続ストレージに向けます。運用想定は単一サーバープロセスです。複数ユーザーで公開運用する場合は、認証とデータの分離が別途必要です。
+
+## パッケージ構成
+
+| パス | 担当 |
 | --- | --- |
-| `frontend/` | 画面の状態更新と HTTP クライアント。ブラウザの DOM 操作は JavaScript FFI を使用 |
-| `server/` | 画面と JavaScript の配信、JSON API。標準ライブラリの `moonbitlang/core/async/http` を使用 |
-| `shared/` | API のパスとレスポンス型。フロント・サーバーで共通 |
+| `frontend/` | 画面の状態、HTTP クライアント、ブラウザの DOM 操作 |
+| `server/` | 実行時設定、DB と HTTP サーバーの起動 |
+| `server/http/` | ルーティング、リクエストの検証、JSON と静的ファイルの配信 |
+| `server/store/` | SQLite C API との接続、マイグレーション、パラメーター化 SQL |
+| `shared/` | フロントとサーバーで共有する API 型 |
 
-依存は MoonBit ツールチェーン同梱の標準ライブラリのみです。動作確認には `moon check --target js` と `moon check --target native` を使えます。
+## API
+
+| メソッド | パス | 処理 |
+| --- | --- | --- |
+| GET | `/api/status` | サーバーの稼働確認 |
+| GET | `/api/tasks` | タスク一覧 |
+| POST | `/api/tasks` | `{"title":"タスク名"}` で追加 |
+| PATCH | `/api/tasks/{id}` | `{"completed":true}` または `false` を設定 |
+
+## 検証
+
+```sh
+moon fmt --check
+moon fmt --check scripts/build.mbtx
+moon check --deny-warn --target js
+moon test --deny-warn --target native
+```

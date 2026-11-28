@@ -6,6 +6,7 @@ package "KoichiKiyokawa/moonbit-sandbox/server"
 // Errors
 
 // Types and methods
+type Config
 
 // Type aliases
 
