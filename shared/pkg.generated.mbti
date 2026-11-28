@@ -1,0 +1,22 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "KoichiKiyokawa/moonbit-sandbox/shared"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub let status_path : String
+
+// Errors
+
+// Types and methods
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct Status {
+  message : String
+  backend : String
+}
+
+// Type aliases
+
+// Traits
